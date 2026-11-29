@@ -19,6 +19,11 @@ wheel_right = Motor(Port.B)
 
 chassis = DriveBase(wheel_left, wheel_right, 62.4, 97.5)
 
+def breakpoint():
+    while not Button.BLUETOOTH in hub.buttons.pressed():
+        pass
+    wait(250)
+
 # reflection color
 WHITE = Color(h=10, s=0, v=100)
 RED = Color(h=354, s=89, v=59)
@@ -107,20 +112,24 @@ def black_run():
     chassis.use_gyro(True) # use PID for the wall following
     #pushing the drone
     chassis.straight(810)
-    chassis.straight(-20, then=Stop.NONE)
-    #puttind the red thingy in the other thingy
-    chassis.turn(-60) 
-    wheel_right.run_angle(speed=800, rotation_angle=230)
-    wheel_right.run_angle(speed=1000, rotation_angle=-30)
-    wheel_right.run_angle(speed=1000, rotation_angle=30)
-    #going to the base
-    wheel_right.run_angle(speed=800, rotation_angle=-115 ) 
-    turn_to(90) 
-    chassis.straight(-820) 
-    turn_to(45) 
+    # chassis.straight(-20, then=Stop.NONE)
+    # #puttind the red thingy in the other thingy
+    # chassis.turn(-60) 
+    # wheel_right.run_angle(speed=800, rotation_angle=230)
+    # wheel_right.run_angle(speed=1000, rotation_angle=-30)
+    # wheel_right.run_angle(speed=1000, rotation_angle=30)
+    # #going to the base
+    # wheel_right.run_angle(speed=800, rotation_angle=-115 ) 
+    # turn_to(90) 
+    chassis.turn(2)
+
+    chassis.straight(-850) 
+    chassis.settings(straight_speed=250, straight_acceleration=250)
+
+    chassis.turn(-45)
     #going to mission 2
-    arm_left.run_time(speed=700, time=1000,wait=False) # putting down the cage
-    arm_right.run_time(speed=-700, time=1000,wait=False) #putting down the cage2
+    arm_left.run_time(speed=450, time=1200,wait=False) # putting down the cage
+    arm_right.run_time(speed=-450, time=1200) #putting down the cage2
     chassis.straight(570) 
     #doing the mission
     chassis.straight(-15) 
@@ -198,11 +207,11 @@ def blue_run():
     #going to the first mission
     chassis.straight(450)
     chassis.turn(-25)
-    chassis.straight(240)
+    chassis.straight(230)
     chassis.turn(23)
-    chassis.straight(195)
+    chassis.straight(225)
     #doing fungus mission
-    chassis.straight(-7)
+    chassis.straight(-13)
     arm_right.run_time(speed=-1000, time=1000, wait=False)
     chassis.straight(1100, wait=False)
     #doing the ant& leaves mission
@@ -233,6 +242,7 @@ def yellow_run():
     # chassis.straight(40)
     #at the goon mission
     arm_left.run_time(speed=-900, time=1000, wait=False)
+    chassis.settings(straight_speed=250, straight_acceleration=200)
     chassis.straight(35,then=Stop.NONE)
     chassis.turn(0, absolute=True)
 
