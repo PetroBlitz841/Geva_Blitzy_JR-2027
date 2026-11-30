@@ -207,16 +207,23 @@ def blue_run():
     #going to the first mission
     chassis.straight(450)
     chassis.turn(-25)
-    chassis.straight(230)
-    chassis.turn(23)
+    chassis.straight(210)
+    chassis.turn(0, absolute= True)
     chassis.straight(225)
     #doing fungus mission
-    chassis.straight(-13)
-    arm_right.run_time(speed=-1000, time=1000, wait=False)
-    chassis.straight(1100, wait=False)
     #doing the ant& leaves mission
-    arm_left.run_angle(speed=-1000, rotation_angle=2750)
+    arm_left.run_angle(speed=-1000, rotation_angle=1000)
+    #change this to run time- it gets suck at the ant
     arm_left.run_angle(speed=50, rotation_angle=50)
+    chassis.straight(14)
+
+    chassis.straight(-14)
+    arm_right.run_time(speed=-1000, time=1000, wait=False)
+    chassis.settings(200,200)
+    chassis.straight(50)
+    chassis.settings(400,400)
+
+    chassis.straight(1050, wait=False)
 
     wheel_right.run_angle(speed=-400, rotation_angle=200)
     wheel_left.run_angle(speed=400, rotation_angle=-50)
