@@ -107,16 +107,17 @@ def black_run():
     chassis.use_gyro(True) # use PID for the wall following
     #pushing the drone
     chassis.straight(810)
-    chassis.straight(-20, then=Stop.NONE)
-    #puttind the red thingy in the other thingy
-    chassis.turn(-60) 
-    wheel_right.run_angle(speed=800, rotation_angle=230)
-    wheel_right.run_angle(speed=1000, rotation_angle=-30)
-    wheel_right.run_angle(speed=1000, rotation_angle=30)
-    #going to the base
-    wheel_right.run_angle(speed=800, rotation_angle=-115 ) 
-    turn_to(90) 
+    # chassis.straight(-20, then=Stop.NONE)
+    # #puttind the red thingy in the other thingy
+    # chassis.turn(-60) 
+    # wheel_right.run_angle(speed=800, rotation_angle=230)
+    # wheel_right.run_angle(speed=1000, rotation_angle=-30)
+    # wheel_right.run_angle(speed=1000, rotation_angle=30)
+    # #going to the base
+    # wheel_right.run_angle(speed=800, rotation_angle=-115 ) 
+    #turn_to(90) 
     chassis.straight(-820) 
+    c
     turn_to(45) 
     #going to mission 2
     arm_left.run_time(speed=700, time=1000,wait=False) # putting down the cage
