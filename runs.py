@@ -251,22 +251,23 @@ def blue_run():
     chassis.turn(0, absolute= True)
     chassis.straight(225)
 
-    #doing fungus mission
+
     #doing the ant& leaves mission
     #arm_left.run_angle(speed=-1000, rotation_angle=1000)
-    arm_left.run_time(speed=-1000, time=1000)
+    chassis.straight(100, wait=False)
+    arm_left.run_time(speed=-1000, time=1300)
     #change this to run time- it gets suck at the ant
-    arm_left.run_angle(speed=50, rotation_angle=50)
+    arm_left.run_angle(speed=50, rotation_angle=70)
     chassis.straight(14)
 
-    chassis.straight(-14)
+    #doing fungus mission
+    chassis.straight(-25)
     arm_right.run_time(speed=-1000, time=1000, wait=False)
     chassis.settings(200,200)
     chassis.straight(50)
     chassis.settings(400,400)
-
+    #going home
     chassis.straight(1050, wait=False)
-
     wheel_right.run_angle(speed=-400, rotation_angle=200)
     wheel_left.run_angle(speed=400, rotation_angle=-50)
 
@@ -329,7 +330,7 @@ runs = [
     (GREEN, green_run, 3, "matcha run"),
     (YELLOW, yellow_run, 4, "yellow run"),
     (BLUE, blue_run, 5, "blue+vroom vroom contingency"),
-    (MAGENTA, magenta_run, 6, "magenta run")
+    (MAGENTA, magenta_run, 6, "magenta run"),
     (RED, red_run, 7, "red run"),
     (NO_COLOR, run_none, 0, "run straight"),
 ]  # for each run: attachment color, run function, run number (for display)
