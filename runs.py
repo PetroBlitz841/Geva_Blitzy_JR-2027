@@ -110,36 +110,30 @@ def black_run():
     arm_left.run_time(speed=-500, time=1000, wait=False) # Reset the  arm 3
     arm_right.run_time(speed=500, time=1000, wait=False)
     chassis.use_gyro(True) # use PID for the wall following
+
     #pushing the drone
     chassis.straight(810)
-    # chassis.straight(-20, then=Stop.NONE)
-    # #puttind the red thingy in the other thingy
-    # chassis.turn(-60) 
-    # wheel_right.run_angle(speed=800, rotation_angle=230)
-    # wheel_right.run_angle(speed=1000, rotation_angle=-30)
-    # wheel_right.run_angle(speed=1000, rotation_angle=30)
-    # #going to the base
-    # wheel_right.run_angle(speed=800, rotation_angle=-115 ) 
-    # turn_to(90) 
     chassis.turn(2)
-
     chassis.straight(-850) 
     chassis.settings(straight_speed=250, straight_acceleration=250)
-
     chassis.turn(-45)
+
     #going to mission 2
     arm_left.run_time(speed=450, time=1200,wait=False) # putting down the cage
     arm_right.run_time(speed=-450, time=1200) #putting down the cage2
     chassis.straight(570) 
+
     #doing the mission
     chassis.straight(-15) 
     arm_left.run_angle(speed=-1000, rotation_angle=1400, wait=False) # picking up the cage and seed
     arm_right.run_angle(speed=1000, rotation_angle=1400, wait=False) #picking up the cage2 and seed
+
     #going home
-    wait(1700)
+    # wait(1700)
     chassis.settings(400) 
     chassis.straight(-500) 
 
+    
 
 
     
@@ -150,27 +144,28 @@ def white_run():
     chassis.use_gyro(True) # use PID for the wall following
     chassis.settings(straight_speed=400, straight_acceleration=400)
     arm_right.run_time(speed=-1000, time=1000, wait=False) # Reset the  arm
+
     #going to mo9&mo8
     chassis.curve(radius=230, angle=-45,)
     chassis.straight(340)
     chassis.curve(radius=230, angle=-45, )
-    #drive_untill_black(speed=200, turn_rate=0)
     print("done")
     chassis.settings(straight_speed=300, straight_acceleration=200)
 
     #doing the tree
     chassis.turn(-87, absolute=True)
     chassis.straight(210)
-    #doing the tangeled
 
+    #doing the tangeled
     arm_right.run_time(speed=1000, time=2000, wait=False)
     chassis.straight(-80)
-
     arm_right.run_time(speed=1000, time=2500, wait=False)
+
     #going to push the box
     chassis.settings(straight_speed=600, straight_acceleration=600)
     chassis.curve(radius=-210, angle=90)
     chassis.straight(-150)
+
     #home
     chassis.straight(250, then=Stop.NONE)
     chassis.curve(radius=270, angle=-60, then=Stop.NONE)
@@ -185,34 +180,81 @@ def green_run():
     arm_left.run_time(speed=900, time=1000,wait=False)
     chassis.straight(830)
     arm_left.run_time(speed=-220, time=750,wait=False)
+
     # doint the leaves
     chassis.straight(100)
     arm_left.run_time(speed=220, time=750)
     chassis.settings(straight_speed=100)
     chassis.straight(40,wait=False)
+
     #doint the coopp mission
     arm_right.run_angle(speed=700, rotation_angle=25)
     chassis.straight(50)
-    arm_right.run_time(speed=600, time=1000)
+    arm_right.run_time(speed=400, time=1000)
     chassis.settings(straight_speed=500, straight_acceleration=170)
     chassis.straight(-90)
+
     #going home
     chassis.settings(straight_speed=600, straight_acceleration=600)
     chassis.straight(-1000)
 
+def yellow_run():
+    #settings
+    chassis.use_gyro(True) # use PID for the wall following
+    hub.imu.reset_heading(0)
+    chassis.settings(straight_speed= 320, straight_acceleration=300)
+    arm_left.run_time(speed=900, time=500,wait=False)
+
+    #going to the goon mission
+    chassis.straight(570,then=Stop.NONE)
+    chassis.curve(radius=260, angle =-35,then=Stop.NONE)
+    drive_untill_white(100,0)
+    #chassis.curve(radius=260, angle =-35)
+    # chassis.straight(40)
+
+    #solving the goon mission
+    arm_left.run_time(speed=-900, time=1000, wait=False)
+    chassis.settings(straight_speed=250, straight_acceleration=200)
+    chassis.straight(35,then=Stop.NONE)
+    chassis.turn(0, absolute=True)
+    arm_left.run_time(speed=900, time=1500)
+
+    #DO NOT ERASE NEXT 2 ROWS!!!!!!!!! (its going to be the drone)
+    # chassis.straight(20)
+    # arm_right.run_time(speed=100, time=10)
+
+    #driving to the nut
+    arm_left.run_time(speed=200, time=750, wait = False)
+    chassis.straight(180, then=Stop.NONE)
+    arm_left.run_time(speed=-300, time=1000, wait= False)
+    chassis.straight(90)
+
+    #taking the nut
+    chassis.curve(radius=110, angle =35)
+    arm_left.run_time(speed=300, time=750)
+
+    #home
+    wheel_right.run_angle(speed=400, rotation_angle=40, then=Stop.NONE)
+    chassis.settings(straight_speed=1000, straight_acceleration=700)
+    chassis.straight(600)
+
+
 def blue_run():
     #settings
     arm_right.run_time(speed=900, time=1000, wait=False)
-    chassis.use_gyro(True) # use PID for the wall following
+    chassis.use_gyro(True)
+
     #going to the first mission
     chassis.straight(450)
     chassis.turn(-25)
     chassis.straight(210)
     chassis.turn(0, absolute= True)
     chassis.straight(225)
+
     #doing fungus mission
     #doing the ant& leaves mission
-    arm_left.run_angle(speed=-1000, rotation_angle=1000)
+    #arm_left.run_angle(speed=-1000, rotation_angle=1000)
+    arm_left.run_time(speed=-1000, time=1000)
     #change this to run time- it gets suck at the ant
     arm_left.run_angle(speed=50, rotation_angle=50)
     chassis.straight(14)
@@ -227,6 +269,7 @@ def blue_run():
 
     wheel_right.run_angle(speed=-400, rotation_angle=200)
     wheel_left.run_angle(speed=400, rotation_angle=-50)
+
     #pushing down the box
     chassis.settings(straight_speed=700, straight_acceleration=700)
     chassis.straight(-110)
@@ -235,77 +278,25 @@ def blue_run():
     chassis.curve(radius=-270, angle=80)
 
 
-def yellow_run():
+def magenta_run():
     #settings
     chassis.use_gyro(True) # use PID for the wall following
-    hub.imu.reset_heading(0)
-    chassis.settings(straight_speed= 320, straight_acceleration=300)
-    arm_left.run_time(speed=900, time=500,wait=False)
-    #going to the goon mission
-    chassis.straight(570,then=Stop.NONE)
-    chassis.curve(radius=260, angle =-35,then=Stop.NONE)
-    drive_untill_white(100,0)
-    #chassis.curve(radius=260, angle =-35)
-    # chassis.straight(40)
-    #at the goon mission
-    arm_left.run_time(speed=-900, time=1000, wait=False)
-    chassis.settings(straight_speed=250, straight_acceleration=200)
-    chassis.straight(35,then=Stop.NONE)
-    chassis.turn(0, absolute=True)
-
-    arm_left.run_time(speed=900, time=1500)
-    #DO NOT ERASE NEXT 2 ROWS!!!!!!!!!
-    # chassis.straight(20)
-    # arm_right.run_time(speed=100, time=10)
-   
-    #at the gooning machine
-    # chassis.turn(90, absolute=True)
-    # chassis.straight(20)
-    # arm_left.run_time(speed=900, time=1500)
 
 
-    #GOING TO GET THE NUT PART 2
-   
-    #going to get the nut
-    # chassis.straight(19)
-
-    #nutting
-    #chassis.turn(93, absolute=True)
-    # chassis.settings(straight_speed= 100, straight_acceleration=100)
-
-    arm_left.run_time(speed=200, time=750, wait = False)
-    chassis.straight(180, then=Stop.NONE)
-    arm_left.run_time(speed=-300, time=1000, wait= False)
-    chassis.straight(90)
-    chassis.curve(radius=110, angle =35)
-    arm_left.run_time(speed=300, time=750)
-    wheel_right.run_angle(speed=400, rotation_angle=40, then=Stop.NONE)
-    chassis.settings(straight_speed=1000, straight_acceleration=700)
-    chassis.straight(600)
-
-    # arm_left.run_time(speed=-250, time=1200)
-    # chassis.turn (45)
-    # chassis.straight(-25)
-    # arm_left.run_time(speed=250, time=1000)
-    # chassis.turn (-15)
-
-    # chassis.settings(straight_speed=500, straight_acceleration= 500 )
-    # chassis.straight(800)
-
-    
 def red_run():
+    #settings
     chassis.use_gyro(True) # use PID for the wall following
-    #chassis.settings(straight_speed= 500, straight_acceleration=500)
     chassis.settings(straight_speed= 200, straight_acceleration=200)
-
     arm_left.run_time(speed=900, time=1000,wait=False)
     arm_right.run_time(speed=-900, time=1000)
+
+    #driving
     chassis.straight(340, then=Stop.NONE)
     chassis.settings(straight_speed= 400, straight_acceleration=400)
     chassis.straight(150)
-
     chassis.straight(-40)
 
+    #taking
     arm_left.run_time(speed=-900, time=2000,wait=False)
     arm_right.run_time(speed=900, time=2000)
     chassis.settings(straight_speed=800, straight_acceleration=800)
@@ -335,11 +326,11 @@ def run_none():
 runs = [
     (BLACK, black_run, 1, "black run"),
     (WHITE, white_run, 2, "white run"),
-    # (ORANGE, orange_run, 3, "orange run"),
+    (GREEN, green_run, 3, "matcha run"),
     (YELLOW, yellow_run, 4, "yellow run"),
-    (BLUE, blue_run, 56, "blue+vroom vroom contingency"),
-    (GREEN, green_run, 7, "matcha run"),
-    (RED, red_run, 8, "red run"),
+    (BLUE, blue_run, 5, "blue+vroom vroom contingency"),
+    (MAGENTA, magenta_run, 6, "magenta run")
+    (RED, red_run, 7, "red run"),
     (NO_COLOR, run_none, 0, "run straight"),
 ]  # for each run: attachment color, run function, run number (for display)
 
