@@ -282,7 +282,13 @@ def blue_run():
 def magenta_run():
     #settings
     chassis.use_gyro(True) # use PID for the wall following
-
+    arm_right.run_angle(300,10,wait=False)
+    chassis.straight(450)
+    arm_right.run_angle(300,30)
+    chassis.straight(-180)
+    chassis.turn(15)
+    arm_right.run_until_stalled(-300)
+    chassis.straight(-140)
 
 def red_run():
     #settings
