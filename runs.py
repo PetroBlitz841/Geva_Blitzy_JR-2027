@@ -243,54 +243,60 @@ def yellow_run():
 
 
 def blue_run():
-    #settings
-    arm_right.run_time(speed=900, time=1000, wait=False)
+    # #settings
+    # arm_right.run_time(speed=900, time=1000, wait=False)
+    # chassis.use_gyro(True)
+    # #going to the first mission
+    # chassis.straight(450)
+    # chassis.turn(-25)
+    # chassis.straight(210)
+    # chassis.turn(0, absolute= True)
+    # chassis.straight(225)
+    # #doing the ant& leaves mission
+    # #arm_left.run_angle(speed=-1000, rotation_angle=1000)
+    # chassis.straight(100, wait=False)
+    # arm_left.run_time(speed=-1000, time=1300)
+    # #change this to run time- it gets suck at the ant
+    # arm_left.run_angle(speed=50, rotation_angle=70)
+    # chassis.straight(14)
+    # #doing fungus mission
+    # chassis.straight(-25)
+    # arm_right.run_time(speed=-1000, time=1000, wait=False)
+    # chassis.settings(200,200)
+    # chassis.straight(50)
+    # chassis.settings(400,400)
+    # #going home
+    # chassis.straight(1050, wait=False)
+    # wheel_right.run_angle(speed=-400, rotation_angle=200)
+    # wheel_left.run_angle(speed=400, rotation_angle=-50)
+    # #pushing down the box
+    # chassis.settings(straight_speed=700, straight_acceleration=700)
+    # chassis.straight(-110)
+    # chassis.turn(-60)
+    # chassis.curve(radius=-547, angle=-35,then=Stop.NONE)
+    # chassis.curve(radius=-270, angle=80)
+    hub.imu.reset_heading(0)
     chassis.use_gyro(True)
-
-    #going to the first mission
-    chassis.straight(450)
-    chassis.turn(-25)
-    chassis.straight(210)
-    chassis.turn(0, absolute= True)
-    chassis.straight(225)
-
-
-    #doing the ant& leaves mission
-    #arm_left.run_angle(speed=-1000, rotation_angle=1000)
-    chassis.straight(100, wait=False)
-    arm_left.run_time(speed=-1000, time=1300)
-    #change this to run time- it gets suck at the ant
-    arm_left.run_angle(speed=50, rotation_angle=70)
-    chassis.straight(14)
-
-    #doing fungus mission
-    chassis.straight(-25)
-    arm_right.run_time(speed=-1000, time=1000, wait=False)
-    chassis.settings(200,200)
-    chassis.straight(50)
-    chassis.settings(400,400)
-    #going home
-    chassis.straight(1050, wait=False)
-    wheel_right.run_angle(speed=-400, rotation_angle=200)
-    wheel_left.run_angle(speed=400, rotation_angle=-50)
-
-    #pushing down the box
-    chassis.settings(straight_speed=700, straight_acceleration=700)
-    chassis.straight(-110)
-    chassis.turn(-60)
-    chassis.curve(radius=-547, angle=-35,then=Stop.NONE)
-    chassis.curve(radius=-270, angle=80)
-
+    chassis.straight(450,then=Stop.NONE)
+    chassis.arc(285,140)
+    chassis.settings(350,170)
+    chassis.straight(380)
+    chassis.straight(-100)
+    chassis.turn(45,absolute=True)
+    chassis.straight(-500)
 
 def magenta_run():
     #setting
-    chassis.settings(straight_speed= 200, straight_acceleration=150)
     chassis.use_gyro(True) # use PID for the wall following
-    chassis.straight(630)
+    arm_left.run_time(-100,600)
+    chassis.settings(straight_speed= 200, straight_acceleration=150)
+    chassis.straight(615)
+    arm_left.run_time(500,600)
     arm_right.run_time(-500,600)
     chassis.straight(-200)
     arm_right.run_until_stalled(300)
-    chassis.straight(-140)
+    chassis.settings(straight_speed= 600, straight_acceleration=400)
+    chassis.straight(-400)
 
 def red_run():
     #settings
