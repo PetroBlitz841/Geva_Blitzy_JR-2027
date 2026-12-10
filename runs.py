@@ -125,13 +125,16 @@ def black_run():
 
     #doing the mission
     chassis.straight(-15) 
-    arm_left.run_angle(speed=-1000, rotation_angle=1400, wait=False) # picking up the cage and seed
-    arm_right.run_angle(speed=1000, rotation_angle=1400, wait=False) #picking up the cage2 and seed
+    arm_left.run_angle(speed=-1300, rotation_angle=1800, wait=False) # picking up the cage and seed
+    arm_right.run_angle(speed=1300, rotation_angle=1800, wait=False) #picking up the cage2 and seed
 
     #going home
     # wait(1700)
+    chassis.settings(100, 50) 
+    chassis.straight(-100, then=Stop.NONE)
     chassis.settings(400) 
-    chassis.straight(-500) 
+    chassis.straight(-400) 
+
 
     
 
@@ -280,14 +283,13 @@ def blue_run():
 
 
 def magenta_run():
-    #settings
+    #setting
+    chassis.settings(straight_speed= 200, straight_acceleration=150)
     chassis.use_gyro(True) # use PID for the wall following
-    arm_right.run_angle(300,10,wait=False)
-    chassis.straight(450)
-    arm_right.run_angle(300,30)
-    chassis.straight(-180)
-    chassis.turn(15)
-    arm_right.run_until_stalled(-300)
+    chassis.straight(630)
+    arm_right.run_time(-500,600)
+    chassis.straight(-200)
+    arm_right.run_until_stalled(300)
     chassis.straight(-140)
 
 def red_run():
