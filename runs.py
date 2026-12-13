@@ -159,13 +159,18 @@ def white_run():
     chassis.turn(-87, absolute=True)
     chassis.straight(210)
 
+    #taking the nut
+    arm_left.run_time(speed=-400, time=2000)
+
+
     #doing the tangeled
     arm_right.run_time(speed=1000, time=2000, wait=False)
-    chassis.straight(-80)
+    chassis.straight(-50)
     arm_right.run_time(speed=1000, time=2500, wait=False)
 
     #going to push the box
     chassis.settings(straight_speed=600, straight_acceleration=600)
+    #maybe lower the radius - yaara
     chassis.curve(radius=-210, angle=90)
     chassis.straight(-150)
 
@@ -231,6 +236,10 @@ def yellow_run():
     chassis.straight(180, then=Stop.NONE)
     arm_left.run_time(speed=-300, time=1000, wait= False)
     chassis.straight(90)
+    # #drone
+    # chassis.straight(20)
+    # arm_right.run_time(-400,600)
+    # chassis.straight(-100)
 
     #taking the nut
     chassis.curve(radius=110, angle =35)
@@ -291,6 +300,7 @@ def blue_run():
     chassis.straight(-500,then=Stop.NONE)
     wheel_right.run_angle(-300,120,then=Stop.NONE)
     chassis.straight(-400)
+
 def magenta_run():
     #setting
     chassis.use_gyro(True) # use PID for the wall following
