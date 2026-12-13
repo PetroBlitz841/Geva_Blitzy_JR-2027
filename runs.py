@@ -277,14 +277,20 @@ def blue_run():
     # chassis.curve(radius=-270, angle=80)
     hub.imu.reset_heading(0)
     chassis.use_gyro(True)
+    arm_right.run_time(-300,1000)
+    chassis.settings(400,200)
     chassis.straight(450,then=Stop.NONE)
     chassis.arc(285,140)
-    chassis.settings(350,170)
+    chassis.turn(135,absolute=True)
+    chassis.settings(150,130)
     chassis.straight(380)
+    arm_right.run_angle(500,100)
+    chassis.settings(400,200)
     chassis.straight(-100)
     chassis.turn(45,absolute=True)
-    chassis.straight(-500)
-
+    chassis.straight(-500,then=Stop.NONE)
+    wheel_right.run_angle(-300,120,then=Stop.NONE)
+    chassis.straight(-400)
 def magenta_run():
     #setting
     chassis.use_gyro(True) # use PID for the wall following
