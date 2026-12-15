@@ -153,18 +153,18 @@ def white_run():
 
     #going to mo9&mo8
     chassis.curve(radius=230, angle=-45,)
-    chassis.straight(340)
+    chassis.straight(350)
+
     chassis.curve(radius=230, angle=-45, )
     print("done")
     chassis.settings(straight_speed=300, straight_acceleration=200)
 
     #doing the tree
-    chassis.turn(-87, absolute=True)
+    chassis.turn(-90, absolute=True)
     chassis.straight(210)
-
     #taking the nut
     arm_left.run_time(speed=-1000, time=400, then=Stop.NONE)
-
+    
     #doing the tangeled
     arm_right.run_time(speed=1000, time=500, wait=False)
     chassis.straight(-80)
