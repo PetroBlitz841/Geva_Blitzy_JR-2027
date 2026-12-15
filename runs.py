@@ -141,12 +141,15 @@ def black_run():
 
     
 def white_run():
+
     #resets
     reset()
     hub.imu.reset_heading(0)
     chassis.use_gyro(True) # use PID for the wall following
-    chassis.settings(straight_speed=400, straight_acceleration=400)
+    chassis.settings(straight_speed=-400, straight_acceleration=400)
     arm_right.run_time(speed=-1000, time=1000, wait=False) # Reset the  arm
+    arm_left.run_time(speed=1000, time=1000, wait=False) # Reset the  arm
+
 
     #going to mo9&mo8
     chassis.curve(radius=230, angle=-45,)
@@ -160,27 +163,25 @@ def white_run():
     chassis.straight(210)
 
     #taking the nut
-    arm_left.run_time(speed=-400, time=2000)
-
+    arm_left.run_time(speed=-1000, time=400, then=Stop.NONE)
 
     #doing the tangeled
-    arm_right.run_time(speed=1000, time=2000, wait=False)
-    chassis.straight(-50)
-    arm_right.run_time(speed=1000, time=2500, wait=False)
+    arm_right.run_time(speed=1000, time=500, wait=False)
+    chassis.straight(-80)
+    arm_right.run_time(speed=-1000, time=2500, wait=False)
+   
 
     #going to push the box
     chassis.settings(straight_speed=600, straight_acceleration=600)
-    #maybe lower the radius - yaara
-    chassis.curve(radius=-210, angle=90)
-    chassis.straight(-150)
+    chassis.arc(radius=140, angle=-90)
+    chassis.straight(-300)
 
     #home
     chassis.straight(250, then=Stop.NONE)
-    chassis.curve(radius=270, angle=-60, then=Stop.NONE)
+    chassis.arc(radius=-270, angle=60, then=Stop.NONE)
     chassis.straight(500)
 
-
-
+    
 def green_run():
     #settings & going to the first mission
     chassis.use_gyro(True)
@@ -215,9 +216,9 @@ def yellow_run():
 
     #going to the goon mission
     chassis.straight(570,then=Stop.NONE)
-    chassis.curve(radius=260, angle =-35,then=Stop.NONE)
+    chassis.arc(radius=260, angle =-35,then=Stop.NONE)
     drive_untill_white(100,0)
-    #chassis.curve(radius=260, angle =-35)
+    #chassis.arc(radius=260, angle =-35)
     # chassis.straight(40)
 
     #solving the goon mission
@@ -242,7 +243,7 @@ def yellow_run():
     # chassis.straight(-100)
 
     #taking the nut
-    chassis.curve(radius=110, angle =35)
+    chassis.arc(radius=110, angle =35)
     arm_left.run_time(speed=300, time=750)
 
     #home
@@ -252,52 +253,29 @@ def yellow_run():
 
 
 def blue_run():
-    # #settings
-    # arm_right.run_time(speed=900, time=1000, wait=False)
-    # chassis.use_gyro(True)
-    # #going to the first mission
-    # chassis.straight(450)
-    # chassis.turn(-25)
-    # chassis.straight(210)
-    # chassis.turn(0, absolute= True)
-    # chassis.straight(225)
-    # #doing the ant& leaves mission
-    # #arm_left.run_angle(speed=-1000, rotation_angle=1000)
-    # chassis.straight(100, wait=False)
-    # arm_left.run_time(speed=-1000, time=1300)
-    # #change this to run time- it gets suck at the ant
-    # arm_left.run_angle(speed=50, rotation_angle=70)
-    # chassis.straight(14)
-    # #doing fungus mission
-    # chassis.straight(-25)
-    # arm_right.run_time(speed=-1000, time=1000, wait=False)
-    # chassis.settings(200,200)
-    # chassis.straight(50)
-    # chassis.settings(400,400)
-    # #going home
-    # chassis.straight(1050, wait=False)
-    # wheel_right.run_angle(speed=-400, rotation_angle=200)
-    # wheel_left.run_angle(speed=400, rotation_angle=-50)
-    # #pushing down the box
-    # chassis.settings(straight_speed=700, straight_acceleration=700)
-    # chassis.straight(-110)
-    # chassis.turn(-60)
-    # chassis.curve(radius=-547, angle=-35,then=Stop.NONE)
-    # chassis.curve(radius=-270, angle=80)
+    #settings
     hub.imu.reset_heading(0)
     chassis.use_gyro(True)
     arm_right.run_time(-300,1000)
     chassis.settings(400,200)
+
+    #doing the ant
     chassis.straight(450,then=Stop.NONE)
     chassis.arc(285,140)
     chassis.turn(135,absolute=True)
     chassis.settings(150,130)
     chassis.straight(380)
+
+    #doing the white mission
     arm_right.run_angle(500,100)
     chassis.settings(400,200)
+
+    #pushing the wall
     chassis.straight(-100)
     chassis.turn(45,absolute=True)
     chassis.straight(-500,then=Stop.NONE)
+
+    #going home
     wheel_right.run_angle(-300,120,then=Stop.NONE)
     chassis.straight(-400)
 
@@ -341,7 +319,7 @@ def run_none():
     #hsv_check(arm_color_sensor)
     #chassis.straight(100000)
     #wheels_cleaning()
-    chassis.curve(radius=270, angle=-60, then=Stop.NONE)
+    chassis.arc(radius=270, angle=-60, then=Stop.NONE)
     chassis.straight(500)
 
 
@@ -374,4 +352,5 @@ while not finished:
             hub.light.on(run[0])  # Change the button light color to the run color
             print("BAT_percent:", f"{check_battery_percent()}%")
             run_task(run[1]())  # Run the run funciton
-            break
+            break 
+
